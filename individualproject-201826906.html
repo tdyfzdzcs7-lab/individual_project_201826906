@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multimodal Margins — A site on digital communication, memes & me</title>
+<meta name="description" content="A student-authored site exploring digital communication, multimodal practices and the intercultural life of university meme pages.">
+<style>
+/* =========================================================
+   Multimodal Margins — shared stylesheet
+   Editorial-zine aesthetic for a site on digital communication
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --paper: #F0E8D5;
+  --paper-deep: #E6DCC2;
+  --paper-shadow: rgba(74, 60, 35, 0.08);
+  --ink: #1A1612;
+  --ink-soft: #4A4338;
+  --muted: #8B7E5E;
+  --hot: #E63946;
+  --hot-deep: #B91C2C;
+  --highlight: #FFD60A;
+  --highlight-soft: #FFE96B;
+  --line: rgba(26, 22, 18, 0.18);
+  --line-soft: rgba(26, 22, 18, 0.08);
+
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --display: 'Fraunces', 'Newsreader', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(230, 57, 70, 0.04), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(255, 214, 10, 0.06), transparent 50%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
+}
+
+/* -------- Typography -------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.5em;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+  font-weight: 400;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+  font-variation-settings: "opsz" 72, "SOFT" 20;
+  margin-top: 2.4em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-variation-settings: "opsz" 36;
+  margin-top: 2em;
+  letter-spacing: -0.005em;
+}
+
+p { margin: 0 0 1.1em; max-width: 68ch; }
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: background 0.15s ease;
+}
+a:hover {
+  background: var(--highlight-soft);
+  text-decoration-color: var(--ink);
+}
+
+em { font-style: italic; font-variation-settings: "WONK" 1; }
+strong { font-weight: 600; }
+
+code, .mono {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  letter-spacing: -0.01em;
+}
+
+blockquote {
+  margin: 2em 0;
+  padding: 0.4em 0 0.4em 1.6em;
+  border-left: 3px solid var(--hot);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.25em;
+  font-variation-settings: "opsz" 48, "WONK" 1;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+::selection { background: var(--highlight); color: var(--ink); }
+
+/* -------- Layout -------- */
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.wrap--narrow { max-width: 760px; }
+
+/* -------- Top nav -------- */
+
+.topnav {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(6px);
+  background: rgba(240, 232, 213, 0.92);
+}
+
+.topnav__inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1rem var(--gutter);
+  max-width: var(--max);
+  margin: 0 auto;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  font-variation-settings: "opsz" 36, "WONK" 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand:hover { background: transparent; }
+.brand .dot { color: var(--hot); }
+
+.nav {
+  display: flex;
+  gap: 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { background: transparent; color: var(--ink); border-bottom-color: var(--hot); }
+.nav a.is-current { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* -------- Hero -------- */
+
+.hero {
+  padding: clamp(3rem, 9vh, 6rem) 0 clamp(2.5rem, 6vh, 4.5rem);
+  position: relative;
+}
+.hero__eyebrow {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.3em 0.7em;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.hero__lede {
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  max-width: 60ch;
+  color: var(--ink-soft);
+  margin-top: 1.2em;
+}
+
+/* -------- Sticker stamp -------- */
+
+.stamp {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0.35em 0.7em;
+  background: var(--hot);
+  color: var(--paper);
+  transform: rotate(-2deg);
+  border-radius: 2px;
+}
+.stamp--yellow { background: var(--highlight); color: var(--ink); transform: rotate(1.5deg); }
+.stamp--outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+
+/* -------- Marginal note -------- */
+
+.margin-note {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--hot);
+  padding: 0.25em 0 0.25em 0.9em;
+  margin: 1.5em 0;
+  max-width: 50ch;
+}
+
+/* -------- Highlight strokes -------- */
+
+.hl {
+  background: linear-gradient(180deg, transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+  padding: 0 0.05em;
+}
+
+/* -------- Cards -------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+.card {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 1.6rem 1.5rem 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  background: var(--paper-deep);
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.card__num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--hot);
+  letter-spacing: 0.1em;
+}
+.card__title {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-variation-settings: "opsz" 48, "WONK" 1;
+  margin: 0.6em 0 0.5em;
+  line-height: 1.1;
+}
+.card__desc {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+.card__arrow {
+  position: absolute;
+  bottom: 1.1rem;
+  right: 1.2rem;
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  color: var(--hot);
+  transition: transform 0.2s ease;
+}
+.card:hover .card__arrow { transform: translateX(4px); }
+
+/* -------- Callout box -------- */
+
+.callout {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hot);
+  padding: 1.5rem 1.7rem;
+  margin: 2.5rem 0;
+  font-size: 1rem;
+}
+.callout__label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--hot);
+  margin-bottom: 0.6em;
+  display: block;
+}
+.callout p { margin: 0; }
+
+/* Placeholder box ("replace this") */
+.placeholder {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--highlight-soft),
+    var(--highlight-soft) 12px,
+    var(--paper-deep) 12px,
+    var(--paper-deep) 24px
+  );
+  border: 1.5px dashed var(--hot);
+  padding: 1.3rem 1.5rem;
+  margin: 1.5rem 0;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.placeholder strong { color: var(--hot-deep); }
+.placeholder p { margin: 0 0 0.7em; max-width: none; }
+.placeholder p:last-child { margin-bottom: 0; }
+
+/* -------- Embed wrappers -------- */
+
+.embed {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 0.9rem;
+  margin: 2rem 0;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.embed iframe { display: block; width: 100%; border: none; }
+
+/* -------- Two-column -------- */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+@media (min-width: 820px) {
+  .two-col { grid-template-columns: 1fr 1fr; }
+}
+
+/* -------- Reference list -------- */
+
+.references {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding-left: 1.2em;
+}
+.references li {
+  margin-bottom: 0.9em;
+  padding-left: 0.4em;
+}
+
+/* -------- Tag chip -------- */
+
+.chip {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.3em 0.65em;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  margin: 0.2em 0.25em 0.2em 0;
+  color: var(--ink-soft);
+}
+.chip--hot { background: var(--hot); color: var(--paper); border-color: var(--hot); }
+.chip--yellow { background: var(--highlight); color: var(--ink); border-color: var(--ink); }
+
+/* -------- Footer -------- */
+
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: 5rem;
+  padding: 2.5rem 0 3rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.footer__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.footer a { color: var(--ink-soft); text-decoration-color: var(--muted); }
+
+/* -------- Reveal animation -------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.7s ease both; }
+.rise--1 { animation-delay: 0.05s; }
+.rise--2 { animation-delay: 0.18s; }
+.rise--3 { animation-delay: 0.32s; }
+.rise--4 { animation-delay: 0.45s; }
+
+/* -------- Diagram framing -------- */
+
+.map-frame {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+}
+.map-frame__caption {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 0.6em;
+  line-height: 1.55;
+}
+
+/* -------- In-text citation -------- */
+
+.cite {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  color: var(--hot-deep);
+}
+
+/* -------- Production stage box -------- */
+
+.stage {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 1.5rem 1.7rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+.stage__num {
+  position: absolute;
+  top: -14px;
+  left: 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 0.3em 0.7em;
+  text-transform: uppercase;
+}
+.stage h3 { margin-top: 0.6em; }
+
+/* -------- Small screens -------- */
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .topnav__inner { gap: 0.8rem; }
+  .nav { gap: 1rem; font-size: 0.7rem; }
+  .brand { font-size: 1rem; }
+}
+
+/* =========================================================
+   COLOUR + IMAGERY ENHANCEMENTS
+   ========================================================= */
+
+:root {
+  --blue: #1D6FB8;
+  --blue-deep: #14507F;
+  --teal: #0E9C8A;
+  --magenta: #D6336C;
+  --magenta-soft: #F4C2D3;
+  --blue-soft: #C9E0F0;
+  --teal-soft: #BDE8E0;
+}
+
+/* Coloured section panels — alternating tints for visual rhythm */
+.panel {
+  position: relative;
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+  margin: 3rem 0;
+}
+.panel--blue {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(29,111,184,0.12), transparent 55%),
+    var(--blue-soft);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.panel--teal {
+  background:
+    radial-gradient(circle at 15% 85%, rgba(14,156,138,0.14), transparent 55%),
+    var(--teal-soft);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.panel--magenta {
+  background:
+    radial-gradient(circle at 80% 80%, rgba(214,51,108,0.12), transparent 55%),
+    var(--magenta-soft);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.panel--ink {
+  background: var(--ink);
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+}
+.panel--ink, .panel--ink h1, .panel--ink h2, .panel--ink h3 { color: var(--paper); }
+.panel--ink p { color: rgba(240,232,213,0.85); }
+.panel--ink a { color: var(--highlight); text-decoration-color: var(--highlight); }
+.panel--ink .hero__eyebrow { background: rgba(240,232,213,0.12); border-color: rgba(240,232,213,0.25); color: var(--paper); }
+.panel > .wrap { position: relative; z-index: 2; }
+
+/* Expanded chip colours */
+.chip--blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+.chip--teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+.chip--magenta { background: var(--magenta); color: #fff; border-color: var(--magenta); }
+
+/* Stamp colour variants */
+.stamp--blue { background: var(--blue); color: #fff; transform: rotate(-1.5deg); }
+.stamp--teal { background: var(--teal); color: #fff; transform: rotate(1deg); }
+.stamp--magenta { background: var(--magenta); color: #fff; transform: rotate(-1deg); }
+
+/* Illustration container */
+.figure {
+  margin: 2rem 0 2.5rem;
+}
+.figure svg { width: 100%; height: auto; display: block; }
+.figure__caption {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-top: 0.7em;
+  line-height: 1.5;
+}
+
+/* Hero illustration sits beside hero text on wide screens */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+/* IMAGE placeholder frame — for the author's OWN pictures */
+.imgframe {
+  border: 2px dashed var(--blue);
+  background:
+    repeating-linear-gradient(135deg, rgba(29,111,184,0.06), rgba(29,111,184,0.06) 14px, transparent 14px, transparent 28px),
+    var(--paper-deep);
+  border-radius: 4px;
+  padding: 2.2rem 1.6rem;
+  margin: 1.8rem 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.imgframe__icon {
+  width: 54px; height: 54px;
+  margin: 0 auto 1rem;
+  display: block;
+}
+.imgframe strong { color: var(--blue-deep); }
+.imgframe code {
+  background: var(--paper);
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* Decorative emoji-mark row */
+.glyphs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+.glyphs svg { width: 38px; height: 38px; }
+
+/* Soundwave bars animation */
+@keyframes wavebar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+/* Make hero headings on coloured panels pop with accent underline */
+.accent-rule {
+  height: 5px; width: 64px;
+  background: var(--magenta);
+  border: none; margin: 1.5rem 0;
+}
+.accent-rule--blue { background: var(--blue); }
+.accent-rule--teal { background: var(--teal); }
+
+
+/* page switching */
+.page { display: none; }
+.page.is-active { display: block; animation: rise 0.5s ease both; }
+
+</style>
+</head>
+<body>
+<header class="topnav">
+  <div class="topnav__inner">
+    <a href="#home" data-page="home" class="brand">Multimodal&nbsp;Margins<span class="dot">.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" data-page="home" class="is-current">Home</a>
+      <a href="#landscape" data-page="landscape">Landscape</a>
+      <a href="#podcast" data-page="podcast">Podcast</a>
+      <a href="#about" data-page="about">About</a>
+      <a href="#references" data-page="references">References</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="page is-active" id="page-home" data-page-content="home">
+<section class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="hero__eyebrow rise rise--1">A digital-communication assignment · 2026</span>
+      <h1 class="rise rise--2">Memes, modes &amp; <em>me</em>:<br>reading the digital&nbsp;everyday.</h1>
+      <p class="hero__lede rise rise--3">
+        This website maps how I make meaning online &mdash; across the apps I open without thinking, the
+        images I send instead of sentences, the silences that say things too. It also embeds the podcast
+        my group produced on <span class="hl">university meme pages</span>, a genre of community-talk
+        that thrives on shared reference, in-joke and the soft edges of belonging.
+      </p>
+      <p class="rise rise--4" style="margin-top:1.5rem;">
+        <span class="stamp">Start here</span>
+        &nbsp;&nbsp;
+        <span class="stamp stamp--yellow">Skim friendly</span>
+        &nbsp;&nbsp;
+        <span class="stamp stamp--outline">~ 12 min read</span>
+      </p>
+    </div>
+
+    <div class="rise rise--3">
+      <!-- HERO ILLUSTRATION: phone + chat bubbles + emoji + feed, in topic colours -->
+      <svg viewBox="0 0 360 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An illustration of a phone screen full of chat bubbles, emoji and a social feed.">
+        <defs>
+          <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset="1" stop-color="#F0E8D5"/>
+          </linearGradient>
+        </defs>
+
+        <!-- floating background glyphs -->
+        <text x="20" y="60" font-size="38" transform="rotate(-12 20 60)">💬</text>
+        <text x="305" y="120" font-size="34" transform="rotate(10 305 120)">✨</text>
+        <text x="300" y="330" font-size="36" transform="rotate(-8 300 330)">📱</text>
+        <text x="14" y="350" font-size="32" transform="rotate(9 14 350)">🔁</text>
+
+        <!-- phone body -->
+        <rect x="70" y="20" width="200" height="380" rx="28" fill="#1A1612"/>
+        <rect x="80" y="34" width="180" height="352" rx="18" fill="url(#screen)"/>
+        <rect x="150" y="40" width="40" height="7" rx="3.5" fill="#1A1612"/>
+
+        <!-- status bar chips -->
+        <rect x="92" y="58" width="60" height="14" rx="7" fill="#1D6FB8"/>
+        <rect x="158" y="58" width="34" height="14" rx="7" fill="#FFD60A"/>
+        <rect x="198" y="58" width="50" height="14" rx="7" fill="#0E9C8A"/>
+
+        <!-- incoming chat bubble -->
+        <g>
+          <rect x="92" y="88" width="120" height="42" rx="14" fill="#E6DCC2" stroke="#1A1612" stroke-width="1.5"/>
+          <rect x="104" y="100" width="84" height="6" rx="3" fill="#8B7E5E"/>
+          <rect x="104" y="112" width="56" height="6" rx="3" fill="#8B7E5E"/>
+        </g>
+
+        <!-- outgoing bubble (red) -->
+        <g>
+          <rect x="138" y="140" width="110" height="38" rx="14" fill="#E63946"/>
+          <rect x="150" y="152" width="78" height="6" rx="3" fill="#fff" opacity="0.9"/>
+          <rect x="150" y="163" width="48" height="6" rx="3" fill="#fff" opacity="0.7"/>
+        </g>
+
+        <!-- emoji reaction row -->
+        <text x="96" y="206" font-size="22">😭</text>
+        <text x="124" y="206" font-size="22">👍</text>
+        <text x="152" y="206" font-size="22">🥲</text>
+        <text x="180" y="206" font-size="22">🔥</text>
+
+        <!-- a "meme" card in the feed (abstract, not real IP) -->
+        <g>
+          <rect x="92" y="224" width="156" height="96" rx="8" fill="#fff" stroke="#1A1612" stroke-width="1.5"/>
+          <rect x="92" y="224" width="156" height="58" rx="8" fill="#1D6FB8" opacity="0.18"/>
+          <circle cx="118" cy="252" r="14" fill="#FFD60A" stroke="#1A1612" stroke-width="1.5"/>
+          <rect x="140" y="244" width="92" height="6" rx="3" fill="#1A1612" opacity="0.5"/>
+          <rect x="140" y="256" width="64" height="6" rx="3" fill="#1A1612" opacity="0.3"/>
+          <rect x="104" y="294" width="132" height="7" rx="3.5" fill="#1A1612"/>
+          <rect x="104" y="306" width="92" height="7" rx="3.5" fill="#D6336C"/>
+        </g>
+
+        <!-- voice-note waveform bubble (teal) -->
+        <g>
+          <rect x="100" y="332" width="140" height="34" rx="17" fill="#0E9C8A"/>
+          <circle cx="118" cy="349" r="9" fill="#fff"/>
+          <path d="M116 345 l6 4 l-6 4 z" fill="#0E9C8A"/>
+          <rect x="134" y="345" width="3" height="8" rx="1.5" fill="#fff"/>
+          <rect x="140" y="341" width="3" height="16" rx="1.5" fill="#fff"/>
+          <rect x="146" y="344" width="3" height="10" rx="1.5" fill="#fff"/>
+          <rect x="152" y="338" width="3" height="22" rx="1.5" fill="#fff"/>
+          <rect x="158" y="343" width="3" height="12" rx="1.5" fill="#fff"/>
+          <rect x="164" y="346" width="3" height="6" rx="1.5" fill="#fff"/>
+          <rect x="170" y="341" width="3" height="16" rx="1.5" fill="#fff"/>
+          <rect x="176" y="345" width="3" height="8" rx="1.5" fill="#fff"/>
+          <rect x="182" y="343" width="3" height="12" rx="1.5" fill="#fff"/>
+          <text x="208" y="354" font-family="'JetBrains Mono', monospace" font-size="11" fill="#fff">0:14</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cards">
+    <a href="#landscape" data-page="landscape" class="card" style="border-top:5px solid var(--magenta);">
+      <span class="card__num">01 / Personal</span>
+      <h2 class="card__title">My Digital Landscape</h2>
+      <p class="card__desc">A map of the modes &amp; media I move between &mdash; plus a close reading of one ordinary interaction.</p>
+      <span class="card__arrow">&rarr;</span>
+    </a>
+
+    <a href="#podcast" data-page="podcast" class="card" style="border-top:5px solid var(--blue);">
+      <span class="card__num">02 / Group work</span>
+      <h2 class="card__title">The Podcast: UOLMEMES</h2>
+      <p class="card__desc">Embedded audio, listening notes, and a reflection on the pre-production, production and post-production stages.</p>
+      <span class="card__arrow">&rarr;</span>
+    </a>
+
+    <a href="#about" data-page="about" class="card" style="border-top:5px solid var(--teal);">
+      <span class="card__num">03 / Meta</span>
+      <h2 class="card__title">About This Website</h2>
+      <p class="card__desc">Mission, author persona, intended audience, and how to read this site if you only have five minutes.</p>
+      <span class="card__arrow">&rarr;</span>
+    </a>
+
+    <a href="#references" data-page="references" class="card" style="border-top:5px solid var(--highlight);">
+      <span class="card__num">04 / Notes</span>
+      <h2 class="card__title">References &amp; More</h2>
+      <p class="card__desc">All sources cited, plus limitations, future developments, and how to get in touch.</p>
+      <span class="card__arrow">&rarr;</span>
+    </a>
+  </div>
+</section>
+
+<section class="panel panel--teal">
+ <div class="wrap wrap--narrow">
+  <span class="hero__eyebrow">Why this site exists</span>
+  <h2 style="margin-top:1rem;">A short note before you scroll.</h2>
+  <hr class="accent-rule accent-rule--teal">
+  <p>
+    We tend to think of <em>digital communication</em> as a thing other people do: marketers, teenagers,
+    politicians. But every voice note, sticker, screenshot and double-tap is a meaning-making choice &mdash;
+    one made fast, in context, and shaped by who is watching from where. This site takes that idea
+    seriously by turning the camera on my own practices first, then opens out into the broader cultural
+    work that meme pages do for student communities.
+  </p>
+  <p>
+    If you have <strong>five minutes</strong>, read <a href="#landscape" data-page="landscape">the Landscape page</a> and
+    listen to the podcast trailer. If you have <strong>twenty</strong>, follow the whole site
+    end-to-end. Either way: skim what you need. The site is written for the web, not for print.
+  </p>
+
+  <div class="callout">
+    <span class="callout__label">A note on accessibility &amp; audience</span>
+    <p>
+      This site is written for an international, culturally diverse readership of curious non-specialists
+      &mdash; including peers, lecturers, and anyone interested in how digital meaning-making actually works.
+      Academic concepts are introduced in plain English first; technical terms are glossed on use.
+    </p>
+  </div>
+ </div>
+</section>
+</div>
+
+<div class="page" id="page-landscape" data-page-content="landscape">
+<section class="wrap wrap--narrow hero">
+  <span class="hero__eyebrow rise rise--1">Page 01 · The analytical core</span>
+  <h1 class="rise rise--2">My digital landscape, mapped from the inside.</h1>
+  <p class="hero__lede rise rise--3">
+    Before I can ask anything intelligent about other people&rsquo;s digital communication,
+    I have to look at my own. This page does two things: it
+    <a href="#mapping">maps the modes and media</a> I move between, and it
+    <a href="#interaction">picks one ordinary interaction apart</a> &mdash; sticker by emoji by
+    timing-of-reply &mdash; to ask what I was actually <em>doing</em>.
+  </p>
+</section>
+
+<!-- ============================ MAPPING ============================ -->
+
+<section class="wrap wrap--narrow" id="mapping">
+
+  <span class="stamp stamp--magenta">Part one</span>
+  <h2>A semiotic landscape: modes &times; media.</h2>
+
+  <p>
+    In multimodal theory, a <em>mode</em> is a socially-shaped resource for making meaning &mdash;
+    writing, image, layout, colour, speech, music, gesture, and so on
+    <span class="cite">(Kress and van Leeuwen, 2021)</span>. A <em>medium</em> is the channel that carries those
+    modes &mdash; a phone, a printed page, a particular app. The same mode behaves differently in
+    different media: a sentence on a Word document is not the same act as the same sentence in
+    a WhatsApp voice-noted-then-transcribed reply.
+  </p>
+
+  <p>
+    The diagram below maps the <span class="hl">platforms I actually use</span> in a typical week and the
+    modes each one favours. It is partial &mdash; I have left out platforms I open once a month &mdash;
+    and it is not neutral: the size of each node roughly reflects how often I open it.
+  </p>
+
+  <div class="map-frame">
+
+    <!-- SEMIOTIC LANDSCAPE SVG MAP -->
+    <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A diagram mapping the digital platforms I use to the semiotic modes each one favours." style="width:100%;height:auto;display:block;">
+      <defs>
+        <style>
+          .map-platform-bg { fill: #E63946; }
+          .map-platform-bg--alt { fill: #1A1612; }
+          .map-platform-bg--yellow { fill: #FFD60A; }
+          .map-platform-label { font-family: 'JetBrains Mono', monospace; font-size: 13px; fill: #F0E8D5; font-weight: 600; letter-spacing: 0.04em; }
+          .map-platform-label--dark { fill: #1A1612; }
+          .map-mode-bg { fill: #F0E8D5; stroke: #1A1612; stroke-width: 1.2; }
+          .map-mode-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #1A1612; letter-spacing: 0.03em; }
+          .map-line { stroke: #1A1612; stroke-width: 1; opacity: 0.35; fill: none; }
+          .map-line--hot { stroke: #E63946; stroke-width: 1.5; opacity: 0.6; fill: none; }
+          .map-section { font-family: 'Fraunces', serif; font-size: 14px; fill: #4A4338; font-style: italic; letter-spacing: 0.02em; }
+          .map-title { font-family: 'Fraunces', serif; font-size: 16px; fill: #1A1612; font-weight: 500; }
+        </style>
+      </defs>
+
+      <!-- Section headings -->
+      <text x="40" y="30" class="map-title">PLATFORMS I OPEN</text>
+      <text x="40" y="48" class="map-section">— sized by frequency, weekly</text>
+
+      <text x="560" y="30" class="map-title">MODES IN PLAY</text>
+      <text x="560" y="48" class="map-section">— resources for meaning-making</text>
+
+      <!-- Connecting lines (drawn first, behind nodes) -->
+      <!-- WhatsApp connections -->
+      <path class="map-line--hot" d="M 180 130 Q 380 130 590 110" />
+      <path class="map-line--hot" d="M 180 130 Q 380 160 590 150" />
+      <path class="map-line--hot" d="M 180 130 Q 380 200 590 190" />
+      <path class="map-line--hot" d="M 180 130 Q 380 240 590 230" />
+      <path class="map-line--hot" d="M 180 130 Q 380 280 590 270" />
+      <path class="map-line--hot" d="M 180 130 Q 380 320 590 310" />
+
+      <!-- Instagram connections -->
+      <path class="map-line" d="M 180 230 Q 380 250 590 110" />
+      <path class="map-line" d="M 180 230 Q 380 250 590 150" />
+      <path class="map-line" d="M 180 230 Q 380 280 590 270" />
+      <path class="map-line" d="M 180 230 Q 380 290 590 350" />
+      <path class="map-line" d="M 180 230 Q 380 280 590 390" />
+
+      <!-- TikTok -->
+      <path class="map-line" d="M 180 320 Q 380 340 590 350" />
+      <path class="map-line" d="M 180 320 Q 380 360 590 390" />
+      <path class="map-line" d="M 180 320 Q 380 340 590 270" />
+
+      <!-- Email -->
+      <path class="map-line" d="M 180 400 Q 380 380 590 110" />
+      <path class="map-line" d="M 180 400 Q 380 410 590 430" />
+
+      <!-- Discord -->
+      <path class="map-line" d="M 180 470 Q 380 430 590 110" />
+      <path class="map-line" d="M 180 470 Q 380 450 590 150" />
+      <path class="map-line" d="M 180 470 Q 380 470 590 270" />
+
+      <!-- Platforms (left column) — sizes vary by use -->
+      <g>
+        <rect x="80" y="100" width="200" height="60" rx="2" class="map-platform-bg" />
+        <text x="180" y="130" class="map-platform-label" text-anchor="middle" dominant-baseline="middle">WHATSAPP</text>
+        <text x="180" y="148" class="map-platform-label" text-anchor="middle" font-size="9.5" opacity="0.75">↑ daily, all day</text>
+      </g>
+
+      <g>
+        <rect x="95" y="200" width="170" height="55" rx="2" class="map-platform-bg--alt" />
+        <text x="180" y="228" class="map-platform-label" text-anchor="middle" dominant-baseline="middle">INSTAGRAM</text>
+        <text x="180" y="244" class="map-platform-label" text-anchor="middle" font-size="9.5" opacity="0.75">↑ daily, scrolly</text>
+      </g>
+
+      <g>
+        <rect x="110" y="295" width="140" height="50" rx="2" class="map-platform-bg--alt" />
+        <text x="180" y="320" class="map-platform-label" text-anchor="middle" dominant-baseline="middle">TIKTOK</text>
+        <text x="180" y="334" class="map-platform-label" text-anchor="middle" font-size="9.5" opacity="0.75">↑ evenings</text>
+      </g>
+
+      <g>
+        <rect x="115" y="380" width="130" height="45" rx="2" class="map-platform-bg--yellow" />
+        <text x="180" y="403" class="map-platform-label map-platform-label--dark" text-anchor="middle" dominant-baseline="middle">EMAIL</text>
+        <text x="180" y="416" class="map-platform-label map-platform-label--dark" text-anchor="middle" font-size="9.5" opacity="0.75">↑ uni only</text>
+      </g>
+
+      <g>
+        <rect x="120" y="455" width="120" height="40" rx="2" class="map-platform-bg--alt" />
+        <text x="180" y="475" class="map-platform-label" text-anchor="middle" dominant-baseline="middle">DISCORD</text>
+        <text x="180" y="488" class="map-platform-label" text-anchor="middle" font-size="9.5" opacity="0.75">↑ niche</text>
+      </g>
+
+      <!-- Modes (right column) -->
+      <g>
+        <rect x="560" y="95" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="116" class="map-mode-label" text-anchor="middle">WRITTEN TEXT</text>
+      </g>
+      <g>
+        <rect x="560" y="135" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="156" class="map-mode-label" text-anchor="middle">EMOJI &amp; KAOMOJI</text>
+      </g>
+      <g>
+        <rect x="560" y="175" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="196" class="map-mode-label" text-anchor="middle">STILL IMAGE / SCREENSHOT</text>
+      </g>
+      <g>
+        <rect x="560" y="215" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="236" class="map-mode-label" text-anchor="middle">VOICE NOTE / SPEECH</text>
+      </g>
+      <g>
+        <rect x="560" y="255" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="276" class="map-mode-label" text-anchor="middle">GIF / STICKER / REACTION</text>
+      </g>
+      <g>
+        <rect x="560" y="295" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="316" class="map-mode-label" text-anchor="middle">SHORT VIDEO</text>
+      </g>
+      <g>
+        <rect x="560" y="335" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="356" class="map-mode-label" text-anchor="middle">CAPTION-ON-IMAGE (MEME)</text>
+      </g>
+      <g>
+        <rect x="560" y="375" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="396" class="map-mode-label" text-anchor="middle">LAYOUT &amp; TYPOGRAPHY</text>
+      </g>
+      <g>
+        <rect x="560" y="415" width="180" height="32" class="map-mode-bg" />
+        <text x="650" y="436" class="map-mode-label" text-anchor="middle">SILENCE / TIMING</text>
+      </g>
+    </svg>
+
+    <p class="map-frame__caption">
+      <strong>Fig. 1.</strong> My weekly semiotic landscape: platforms (left) connect to the modes each one
+      tends to invite (right). Red lines mark the densest mode-traffic. The map deliberately leaves
+      out everything I open only occasionally; it is a portrait of <em>habit</em>, not of capability.
+    </p>
+  </div>
+
+  <p>
+    Two things become uncomfortably visible once the map is on the page. First, WhatsApp is doing
+    enormous work in my life &mdash; not just &ldquo;chat&rdquo;, but the carrier of voice, image,
+    timing and silence all at once. Second, I do most of my <span class="hl">image-based meaning-making</span>
+    on platforms I think of as &ldquo;social&rdquo; (Instagram, TikTok), while my <em>written</em>
+    self lives mostly in two registers: WhatsApp-casual and email-formal, with very little in between.
+  </p>
+
+  <div class="margin-note">
+    <strong>Gloss.</strong> &ldquo;Mode&rdquo; here follows the social-semiotic sense: a resource
+    shaped by a community over time for meaning-making, not a fixed channel. Modes have
+    affordances &mdash; what they make easy, what they make awkward
+    <span class="cite">(Kress and van Leeuwen, 2021)</span>.
+  </div>
+
+</section>
+
+<!-- ============================ INTERACTION ============================ -->
+
+<section class="wrap wrap--narrow" id="interaction">
+
+  <span class="stamp stamp--blue">Part two</span>
+  <h2>One interaction, slowed down.</h2>
+
+  <p>
+    The exchange below is taken from a WhatsApp group I belong to &mdash; an Arsenal football
+    group of five active members. What makes it useful for an <em>intercultural</em> reading is
+    that the members do not share a single national or linguistic background: we come to the chat
+    from different countries and first languages, and English is the lingua franca that holds the
+    group together. The interaction has been re-typeset from the original screenshot and fully
+    anonymised: real names, profile photos and avatar initials have been removed, speakers are
+    labelled A&ndash;D, and identifying personal details have been generalised.
+  </p>
+
+  <div class="margin-note">
+    <strong>Why re-typeset and not screenshot?</strong> A raw screenshot would carry avatar
+    initials, profile photos and small personal references that could re-identify members. Re-typesetting
+    the exchange into clean text lets me preserve exactly what was said and which modes were used,
+    while meeting the brief&rsquo;s requirement to fully anonymise other participants
+    <span class="cite">(Pink et al., 2016)</span>.
+  </div>
+
+  <h3>The exchange (re-typeset, anonymised)</h3>
+
+  <div class="callout">
+    <span class="callout__label">WhatsApp group &mdash; &ldquo;5 online&rdquo;</span>
+    <p style="font-family: var(--mono); font-size: 0.92rem; line-height: 1.7;">
+      <strong>A:</strong> Come to think of it [rival] might be nearly 50 before they win it again!<br>
+      <em>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ 😂 reaction &times;3</em><br>
+      <strong>A:</strong> Only joking&hellip; I can see Arsenal and Man U fighting it out over the next
+      few years just like in the good old days of Fergie and Wenger&hellip;<br>
+      <strong>B:</strong> <em>[quote-replies A&rsquo;s message above]</em> I&rsquo;d enjoy that, maybe
+      Premier League champion Max Dowman can show Bruno a few things!<br>
+      <strong>C:</strong> North London foreverrrr 🎉🎉<br>
+      <em>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ ❤️ reaction</em><br>
+      <strong>D:</strong> Did anyone get up to the [stadium] last night?
+    </p>
+  </div>
+
+  <p class="figure__caption" style="margin-top:-1rem;">
+    <strong>The group&rsquo;s make-up.</strong> The members come from several different countries
+    and first-language backgrounds, but all speak English fluently and use it as the group&rsquo;s
+    shared lingua franca. No single nationality dominates &mdash; which is exactly why the
+    <em>shared</em> culture of fandom, rather than a common origin, is what holds the group together.
+  </p>
+
+  <h3>What is going on, semiotically?</h3>
+
+  <p>
+    On the surface this is just football banter. But for a group whose members come from different
+    cultural backgrounds, the exchange is doing something more interesting: it is building and
+    maintaining a <em>shared culture</em> that sits on top of, and partly overrides, those
+    differences. I pull out five moments.
+  </p>
+
+  <h3>1. The in-joke as membership test.</h3>
+  <p>
+    A&rsquo;s opening &mdash; a wind-up about a rival club not winning &ldquo;before they win it
+    again&rdquo; &mdash; only works if you already hold a dense web of shared knowledge: which
+    clubs are rivals, what counts as a long trophy drought, why that is funny. The 😂&times;3
+    reaction confirms three other members &ldquo;got it&rdquo; instantly. Getting the joke is, in
+    effect, a membership test. This is exactly how boyd describes belonging in
+    <em>networked publics</em>: shared references do boundary-work, quietly marking who is inside
+    the group and who is not <span class="cite">(boyd, 2014)</span>.
+  </p>
+
+  <h3>2. A small culture that beats national difference.</h3>
+  <p>
+    Here is the central intercultural point. The members of this group come from different
+    countries and first languages, yet the chat shows almost no friction along those lines. What
+    binds them is not a shared nationality but a shared <em>small culture</em> &mdash; Arsenal
+    fandom &mdash; with its own history (&ldquo;the good old days of Fergie and Wenger&rdquo;),
+    its own heroes and villains, and its own rallying cry (&ldquo;North London foreverrrr&rdquo;).
+    Holliday argues precisely against explaining behaviour through large, essentialised national
+    cultures, and for attending to the small cultures that form around shared activity
+    <span class="cite">(Holliday, 2011)</span>. This exchange is a textbook case: the small culture
+    of the fan group is doing more bonding work than any national background.
+  </p>
+
+  <h3>3. Performing the &ldquo;fan self&rdquo;.</h3>
+  <p>
+    Every message is also a small performance of identity for the group audience. A softens the
+    wind-up with &ldquo;only joking&hellip;&rdquo; (managing how the dig will land); B picks up the
+    bit and extends it with a deep-cut player reference; C posts the celebratory
+    &ldquo;North London foreverrrr 🎉🎉&rdquo;. None of this is neutral information exchange &mdash;
+    each turn presents a particular version of the self (knowledgeable, funny, loyal) to be
+    recognised by the others. This is Goffman&rsquo;s impression management, relocated to the group
+    chat <span class="cite">(Goffman, 1959)</span>: the members are not just talking about football,
+    they are <em>being</em> Arsenal fans for one another.
+  </p>
+
+  <h3>4. Emoji and reactions as relational modes.</h3>
+  <p>
+    Notice how much work is done by resources that are not words. The 😂&times;3 reaction registers
+    collective laughter without anyone typing; the ❤️ reaction warmly endorses C&rsquo;s rallying
+    cry; the 🎉🎉 amplifies celebration; the <em>quote-reply</em> visually ties B&rsquo;s joke to
+    A&rsquo;s message so the thread stays coherent. Each of these is a distinct semiotic mode with
+    its own affordances, chosen for what it makes easy <span class="cite">(Kress and van Leeuwen, 2021)</span>.
+    Crucially for an intercultural group, these modes travel well: a ❤️ or a 😂 needs no
+    translation and carries little first-language baggage, so they become reliable shared currency
+    across difference.
+  </p>
+
+  <h3>5. English as a lingua franca &mdash; and reference as the real gatekeeper.</h3>
+  <p>
+    Everyone here writes in English, but English is not owned by any one member as a native norm;
+    it is the shared lingua franca through which the group operates, and small variations in style
+    pass without comment <span class="cite">(Seidlhofer, 2011; Jenkins, J. 2007)</span>. What you
+    actually need in order to belong is not &ldquo;perfect&rdquo; English but command of the
+    <em>cultural reference</em>: you could be a fluent English speaker and still be locked out by
+    not knowing who &ldquo;Max Dowman&rdquo; or &ldquo;Bruno&rdquo; are, or why &ldquo;North London&rdquo;
+    matters. The real gatekeeper is insider knowledge, not language &mdash; which is exactly why a
+    culturally mixed group can cohere so tightly in a shared second language.
+  </p>
+
+  <h3>Semiotic choices in (inter)cultural and space-specific frame</h3>
+
+  <p>
+    Pulling these together: this chat is intercultural not because it stages a clash between
+    national cultures, but because it shows people from different backgrounds <em>building a common
+    one</em>. Scollon and Scollon argue that successful intercultural communication depends less on
+    shared nationality than on participants coming to share a <em>discourse system</em> &mdash; a
+    common set of conventions, forms and ways of relating <span class="cite">(Scollon and Scollon, 2001)</span>.
+    That is exactly what the fan group has built. The shared small culture of fandom
+    <span class="cite">(Holliday, 2011)</span>, performed through identity-work
+    <span class="cite">(Goffman, 1959)</span> and carried by mode choices that travel easily across
+    difference <span class="cite">(Kress and van Leeuwen, 2021)</span>, lets a linguistically mixed
+    group operate as a tight in-group. The platform shapes this too: reactions, quote-replies and
+    the visible &ldquo;5 online&rdquo; status are all WhatsApp affordances that make the group feel
+    co-present, turning a scattered, multinational set of people into a single networked public
+    <span class="cite">(boyd, 2014)</span>.
+  </p>
+
+</section>
+
+<!-- ============================ REFLECTION ============================ -->
+
+<section class="wrap wrap--narrow" id="reflection">
+
+  <span class="stamp stamp--teal">Part three</span>
+  <h2>What I learned from watching myself.</h2>
+
+  <p>Three honest takeaways from doing this exercise on my own data.</p>
+
+  <h3>1. Belonging online runs on shared reference, not shared origin.</h3>
+  <p>
+    Before looking closely, I would have said this group &ldquo;just talks about football.&rdquo;
+    Slowing it down showed me that the chat is constantly doing membership-work: the in-jokes,
+    the club history, the rallying cries are what hold a culturally mixed group together. None of
+    us belongs because of where we are from; we belong because we share the references. That is a
+    small culture in action, and it can be stronger than any national one
+    <span class="cite">(Holliday, 2011)</span>.
+  </p>
+
+  <h3>2. Some modes cross cultural difference more easily than words do.</h3>
+  <p>
+    The reactions &mdash; 😂, ❤️, 🎉 &mdash; turned out to be the quiet workhorses of the exchange.
+    They carry almost no first-language baggage, so in an intercultural group they become reliable
+    shared currency: a way to laugh together or endorse each other that needs no translation. I
+    had never noticed how much relational work these &ldquo;small&rdquo; modes do until I treated
+    them as semiotic choices rather than decoration <span class="cite">(Kress and van Leeuwen, 2021)</span>.
+  </p>
+
+  <h3>3. The real gatekeeper isn&rsquo;t the language &mdash; it&rsquo;s the culture around it.</h3>
+  <p>
+    Everyone in the group writes in English as a lingua franca, and small differences in style
+    pass without comment <span class="cite">(Seidlhofer, 2011)</span>. What actually decides whether
+    you can take part is whether you hold the cultural knowledge &mdash; the players, the rivalries,
+    the history. You could speak flawless English and still be locked out by not getting the joke.
+    Intercultural digital communication, in my own data, is less about words than about the shared
+    world the words point to.
+  </p>
+
+  <div class="callout">
+    <span class="callout__label">Cross-reference</span>
+    <p>
+      The same dynamic &mdash; in-group norms that look &ldquo;just&rdquo; like a style but are
+      doing community-defining work &mdash; is what makes <a href="#podcast" data-page="podcast">university meme
+      pages</a> so interesting to study. Continue to the Podcast page for the group&rsquo;s
+      exploration of that genre.
+    </p>
+  </div>
+
+  <p style="margin-top:2.5rem;">
+    <a href="#podcast" data-page="podcast">&rarr; Next: The Podcast</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#references" data-page="references">References</a>
+  </p>
+
+</section>
+</div>
+
+<div class="page" id="page-podcast" data-page-content="podcast">
+<section class="wrap wrap--narrow hero">
+  <span class="hero__eyebrow rise rise--1">Page 02 · Group work</span>
+  <h1 class="rise rise--2">The podcast:<br><em>UOLMEMES</em>.</h1>
+  <p class="hero__lede rise rise--3">
+    A short audio piece my group produced on the strange, surprisingly serious genre of
+    university meme pages &mdash; what they say to a campus, and what they say <em>about</em> one.
+    Listen first; the framing notes below will be more useful afterwards.
+  </p>
+</section>
+
+<!-- ============================ PLAYER ============================ -->
+
+<section class="wrap wrap--narrow">
+
+  <span class="stamp stamp--blue">Listen</span>
+  <h2>Press play.</h2>
+
+  <div class="figure">
+    <!-- Colourful sound-wave illustration -->
+    <svg viewBox="0 0 800 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A colourful audio waveform illustration.">
+      <g>
+        <!-- generated bars in topic colours -->
+        <rect x="8"   y="50" width="9" height="30"  rx="4" fill="#1D6FB8"/>
+        <rect x="26"  y="35" width="9" height="60"  rx="4" fill="#1D6FB8"/>
+        <rect x="44"  y="20" width="9" height="90"  rx="4" fill="#0E9C8A"/>
+        <rect x="62"  y="42" width="9" height="46"  rx="4" fill="#0E9C8A"/>
+        <rect x="80"  y="10" width="9" height="110" rx="4" fill="#E63946"/>
+        <rect x="98"  y="48" width="9" height="34"  rx="4" fill="#E63946"/>
+        <rect x="116" y="28" width="9" height="74"  rx="4" fill="#D6336C"/>
+        <rect x="134" y="5"  width="9" height="120" rx="4" fill="#D6336C"/>
+        <rect x="152" y="40" width="9" height="50"  rx="4" fill="#FFD60A"/>
+        <rect x="170" y="22" width="9" height="86"  rx="4" fill="#FFD60A"/>
+        <rect x="188" y="52" width="9" height="26"  rx="4" fill="#1D6FB8"/>
+        <rect x="206" y="30" width="9" height="70"  rx="4" fill="#1D6FB8"/>
+        <rect x="224" y="14" width="9" height="102" rx="4" fill="#0E9C8A"/>
+        <rect x="242" y="46" width="9" height="38"  rx="4" fill="#0E9C8A"/>
+        <rect x="260" y="25" width="9" height="80"  rx="4" fill="#E63946"/>
+        <rect x="278" y="8"  width="9" height="114" rx="4" fill="#E63946"/>
+        <rect x="296" y="44" width="9" height="42"  rx="4" fill="#D6336C"/>
+        <rect x="314" y="32" width="9" height="66"  rx="4" fill="#D6336C"/>
+        <rect x="332" y="18" width="9" height="94"  rx="4" fill="#FFD60A"/>
+        <rect x="350" y="50" width="9" height="30"  rx="4" fill="#FFD60A"/>
+        <rect x="368" y="36" width="9" height="58"  rx="4" fill="#1D6FB8"/>
+        <rect x="386" y="12" width="9" height="106" rx="4" fill="#1D6FB8"/>
+        <rect x="404" y="48" width="9" height="34"  rx="4" fill="#0E9C8A"/>
+        <rect x="422" y="26" width="9" height="78"  rx="4" fill="#0E9C8A"/>
+        <rect x="440" y="6"  width="9" height="118" rx="4" fill="#E63946"/>
+        <rect x="458" y="42" width="9" height="46"  rx="4" fill="#E63946"/>
+        <rect x="476" y="30" width="9" height="70"  rx="4" fill="#D6336C"/>
+        <rect x="494" y="16" width="9" height="98"  rx="4" fill="#D6336C"/>
+        <rect x="512" y="50" width="9" height="30"  rx="4" fill="#FFD60A"/>
+        <rect x="530" y="34" width="9" height="62"  rx="4" fill="#FFD60A"/>
+        <rect x="548" y="20" width="9" height="90"  rx="4" fill="#1D6FB8"/>
+        <rect x="566" y="46" width="9" height="38"  rx="4" fill="#1D6FB8"/>
+        <rect x="584" y="10" width="9" height="110" rx="4" fill="#0E9C8A"/>
+        <rect x="602" y="44" width="9" height="42"  rx="4" fill="#0E9C8A"/>
+        <rect x="620" y="28" width="9" height="74"  rx="4" fill="#E63946"/>
+        <rect x="638" y="14" width="9" height="102" rx="4" fill="#E63946"/>
+        <rect x="656" y="48" width="9" height="34"  rx="4" fill="#D6336C"/>
+        <rect x="674" y="32" width="9" height="66"  rx="4" fill="#D6336C"/>
+        <rect x="692" y="18" width="9" height="94"  rx="4" fill="#FFD60A"/>
+        <rect x="710" y="50" width="9" height="30"  rx="4" fill="#FFD60A"/>
+        <rect x="728" y="38" width="9" height="54"  rx="4" fill="#1D6FB8"/>
+        <rect x="746" y="24" width="9" height="82"  rx="4" fill="#1D6FB8"/>
+        <rect x="764" y="46" width="9" height="38"  rx="4" fill="#0E9C8A"/>
+        <rect x="782" y="52" width="9" height="26"  rx="4" fill="#0E9C8A"/>
+      </g>
+    </svg>
+    <p class="figure__caption"><strong>Fig. 2.</strong> The podcast as sound: every colour band is a mode in the mix &mdash; speech, music, pause, edit.</p>
+  </div>
+
+  <div class="embed">
+    <iframe
+      width="100%"
+      height="166"
+      scrolling="no"
+      frameborder="no"
+      allow="autoplay"
+      title="Podcast UOLMEMES on SoundCloud"
+      src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/ml23ly/podcast-uolmemes&color=%23E63946&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true">
+    </iframe>
+  </div>
+
+  <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft);">
+    Hosted on SoundCloud. If the player doesn&rsquo;t load,
+    <a href="https://soundcloud.com/ml23ly/podcast-uolmemes" target="_blank" rel="noopener">open
+    the episode directly</a>.
+  </p>
+
+  <div class="callout">
+    <span class="callout__label">About this episode</span>
+    <p>
+      Produced by <strong>Lucy, Olivia, Norah and Pascual</strong>. The podcast compares
+      university <em>meme pages</em> &mdash; particularly confession pages &mdash; across
+      different universities around the world, asking what they reveal about each campus
+      community and how that community talks to itself.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ FRAMING ============================ -->
+
+<section class="wrap wrap--narrow">
+
+  <span class="stamp stamp--yellow">What to listen for</span>
+  <h2>Three things to notice as you listen.</h2>
+
+  <p>
+    The podcast is short and is meant to reward a first listen on its own terms. But because this
+    site sits inside a module on digital communication, here are three lenses you can bring to a
+    second listen.
+  </p>
+
+  <h3>1. The pages as small public spheres.</h3>
+  <p>
+    University meme pages do a peculiar kind of community work. They are <em>public</em> &mdash; anyone
+    can scroll &mdash; but legible mainly to insiders. A joke about a specific lecture hall, a
+    specific bus route, a specific food outlet in a specific student union, will be hilarious to
+    one audience and entirely opaque to another. That gap is not a bug; it is the genre&rsquo;s
+    main move. The pages work as boyd&rsquo;s <em>networked publics</em>: spaces built by
+    networked technologies where a community forms, performs itself, and signals membership &mdash;
+    and where getting the in-joke is how that membership is claimed and recognised. Because these
+    publics have invisible audiences and collapse contexts together, a post written for insiders
+    is always one screenshot away from a reader it was never meant for
+    <span class="cite">(boyd, 2014)</span>.
+  </p>
+
+  <h3>2. Multimodality on top of multimodality.</h3>
+  <p>
+    A single meme post layers: image (often appropriated), text (overlaid in a constrained
+    typographic style), caption (sometimes ironic relative to the image), comments (responding
+    in their own register), and reactions (a quantified mode all its own). Every meme is a
+    multimodal composition <em>within</em> a multimodally composed feed; the way image and text
+    are arranged, framed and salience-ranked is doing meaning-work, not just decoration
+    <span class="cite">(Kress and van Leeuwen, 2021)</span>. The podcast walks
+    through what this density does to readers.
+  </p>
+
+  <div class="figure">
+    <!-- "Anatomy of a meme post" — abstract, no real IP -->
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A labelled diagram showing the layered modes of a meme post: image, overlaid text, caption, reactions and comments.">
+      <defs>
+        <style>
+          .ma-label { font-family:'JetBrains Mono',monospace; font-size:12px; fill:#1A1612; }
+          .ma-tag { font-family:'JetBrains Mono',monospace; font-size:10.5px; fill:#fff; }
+          .ma-lead { stroke:#1A1612; stroke-width:1.2; opacity:0.5; }
+        </style>
+      </defs>
+
+      <!-- post card -->
+      <rect x="40" y="20" width="300" height="260" rx="10" fill="#fff" stroke="#1A1612" stroke-width="2"/>
+
+      <!-- header: avatar + handle -->
+      <circle cx="70" cy="50" r="16" fill="#FFD60A" stroke="#1A1612" stroke-width="1.5"/>
+      <rect x="94" y="42" width="120" height="7" rx="3.5" fill="#1A1612"/>
+      <rect x="94" y="54" width="80" height="6" rx="3" fill="#8B7E5E"/>
+
+      <!-- image zone with overlaid text -->
+      <rect x="56" y="80" width="268" height="120" rx="6" fill="#1D6FB8" opacity="0.18"/>
+      <rect x="56" y="80" width="268" height="120" rx="6" fill="none" stroke="#1A1612" stroke-width="1" stroke-dasharray="4 4"/>
+      <rect x="84" y="92" width="212" height="13" rx="2" fill="#1A1612"/>
+      <rect x="100" y="178" width="180" height="13" rx="2" fill="#1A1612"/>
+      <circle cx="190" cy="140" r="26" fill="#E63946" opacity="0.55"/>
+
+      <!-- reactions row -->
+      <text x="64" y="226" font-size="18">❤️</text>
+      <text x="92" y="226" font-size="18">😂</text>
+      <text x="120" y="226" font-size="18">🔁</text>
+      <rect x="150" y="214" width="50" height="13" rx="6.5" fill="#0E9C8A"/>
+
+      <!-- caption -->
+      <rect x="64" y="244" width="240" height="6" rx="3" fill="#8B7E5E"/>
+      <rect x="64" y="256" width="180" height="6" rx="3" fill="#D6336C"/>
+
+      <!-- leader lines + labels -->
+      <line class="ma-lead" x1="324" y1="46" x2="430" y2="46"/>
+      <rect x="430" y="38" width="150" height="18" rx="3" fill="#1A1612"/>
+      <text x="438" y="51" class="ma-tag">handle / persona</text>
+
+      <line class="ma-lead" x1="324" y1="140" x2="430" y2="120"/>
+      <rect x="430" y="111" width="190" height="18" rx="3" fill="#1D6FB8"/>
+      <text x="438" y="124" class="ma-tag">image + overlaid text</text>
+
+      <line class="ma-lead" x1="324" y1="220" x2="430" y2="200"/>
+      <rect x="430" y="191" width="200" height="18" rx="3" fill="#0E9C8A"/>
+      <text x="438" y="204" class="ma-tag">reactions (quantified mode)</text>
+
+      <line class="ma-lead" x1="324" y1="256" x2="430" y2="256"/>
+      <rect x="430" y="248" width="170" height="18" rx="3" fill="#D6336C"/>
+      <text x="438" y="261" class="ma-tag">caption (often ironic)</text>
+    </svg>
+    <p class="figure__caption"><strong>Fig. 3.</strong> The anatomy of a single meme post &mdash; five modes stacked into one glanceable unit. (Illustrative; not a real post.)</p>
+  </div>
+
+  <h3>3. The ambivalence in the in-joke.</h3>
+  <p>
+    University meme pages are not innocent. The same in-joke that builds belonging for insiders
+    can mark who is <em>outside</em> it &mdash; and that boundary-drawing is what Holliday calls
+    <em>othering</em>: representing &ldquo;people who are different&rdquo; in ways that diminish
+    them or fix them as outsiders <span class="cite">(Holliday, 2011)</span>. Because meme pages
+    are networked publics, that othering can also travel far beyond the audience it was meant for,
+    with consequences the original poster never intended <span class="cite">(boyd, 2014)</span>.
+    The podcast tries to take both sides of that ambivalence seriously rather than landing on a
+    tidy verdict.
+  </p>
+
+  <div class="callout">
+    <span class="callout__label">Cross-reference</span>
+    <p>
+      The norm-mismatch dynamics described in <a href="#interaction" data-page="landscape">my close
+      reading of one chat</a> show up at scale on meme pages: a single image can be read three
+      different ways by three different sub-communities of the same university, and which reading
+      &ldquo;wins&rdquo; in the comments is itself a kind of cultural negotiation.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ PRODUCTION DIARY ============================ -->
+
+<section class="wrap wrap--narrow">
+
+  <span class="stamp stamp--outline">Behind the audio</span>
+  <h2>A production diary.</h2>
+
+  <p>
+    The module asked us to reflect on each stage of producing the podcast. The three boxes below
+    record what we did, what worked, and what I would change if we were doing it again.
+  </p>
+
+  <div class="stage">
+    <span class="stage__num">Stage 01 · Pre-production</span>
+    <h3>Picking a topic that could survive 20 minutes of close attention.</h3>
+
+    <div>
+      <p>
+        Choosing the podcast was Lucy&rsquo;s idea: she felt we would work well as a group and
+        that we could make something genuinely interesting, since it was a format none of us had
+        tried before. We looked at a range of university meme pages and chose the ones that gave
+        us the most to dig into while still allowing a rich comparison between them. We grounded
+        the discussion in the academic resources from the module&rsquo;s reading list.
+      </p>
+      <p>
+        Anonymisation was something we had to be careful about, though in practice it was not too
+        complicated to handle. One structural decision evolved as we went: we initially separated
+        the script university by university, but halfway through editing I suggested it would be
+        easier and sharper to organise the comparison <em>thematically</em> instead &mdash; a change
+        that made the whole piece flow better.
+      </p>
+      <p>
+        We divided the roles between us: Lucy took the host role, Olivia was the academic advisor,
+        Norah represented Brigham Young University, and I represented the University of Botswana.
+      </p>
+    </div>
+
+    <p>
+      One reflection that is true regardless of your specific topic: <em>pre-production is where most
+      of the work actually happens.</em> The temptation is to record early and &ldquo;fix it in
+      the edit&rdquo;, but every minute spent on the script saves several in post. Approaching the
+      meme pages we studied with a digital-ethnographic eye &mdash; observing them as everyday,
+      situated practice rather than just harvesting funny examples &mdash; shaped what we thought
+      was worth saying at all <span class="cite">(Pink et al., 2016)</span>.
+    </p>
+  </div>
+
+  <div class="stage">
+    <span class="stage__num">Stage 02 · Production</span>
+    <h3>What changed once we pressed record.</h3>
+
+    <div>
+      <p>
+        We booked a recording studio on the university campus and used the university&rsquo;s
+        equipment so the recording would sound as professional as possible. Before that, we had
+        long discussions in the library about how to approach the project, and we settled on a
+        middle path: we kept a script in front of us, but expanded on it ourselves and deliberately
+        went off-script at points to give the conversation a more natural tone.
+      </p>
+      <p>
+        It took us about three takes to arrive at the final version. Overall I think we worked
+        well together as a group, with Lucy taking on the leadership role from the start.
+      </p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="stage__num">Stage 03 · Post-production</span>
+    <h3>Editing as authorship.</h3>
+
+    <div>
+      <p>
+        Norah took on the majority of the editing, while I handled the transcription. When we
+        reviewed the cuts, we concluded that they were mainly there to make the podcast flow as
+        naturally as possible rather than to change what was said.
+      </p>
+      <p>
+        We then each listened back to the finished podcast on our own devices &mdash; phones,
+        tablets and laptops &mdash; to check it held up across different listening contexts, and
+        agreed that the project was complete and that we were happy with the result.
+      </p>
+    </div>
+
+    <p>
+      The post-production stage is where I felt the module ideas most directly. Choosing what
+      stays and what goes is a multimodal compositional act: the rhythm of a podcast, the
+      gaps between speakers, the moment a music bed comes in &mdash; these are all
+      <em>meaning-making resources</em>, not technical trimmings <span class="cite">(Kress and van Leeuwen, 2021)</span>.
+    </p>
+  </div>
+
+  <h3>What I would do differently</h3>
+
+  <p>
+    If I were doing it again, I would probably record the podcast slightly earlier, to give us a
+    bigger margin to check for mistakes before the deadline. Even so, I think we handled the
+    timing well, and as a group we are all genuinely happy with the end product.
+  </p>
+
+  <p style="margin-top:2.5rem;">
+    <a href="#landscape" data-page="landscape">&larr; Back to my digital landscape</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#references" data-page="references">References &rarr;</a>
+  </p>
+</section>
+</div>
+
+<div class="page" id="page-about" data-page-content="about">
+<section class="wrap wrap--narrow hero">
+  <span class="hero__eyebrow rise rise--1">About this website</span>
+  <h1 class="rise rise--2">Why I built it, who it&rsquo;s for, what to read first.</h1>
+  <p class="hero__lede rise rise--3">
+    <em>Multimodal Margins</em> is a coursework site that turns its own writer into a research subject &mdash;
+    and treats the everyday textures of online life as worth slowing down on.
+  </p>
+</section>
+
+<section class="wrap wrap--narrow">
+
+  <h2>Mission</h2>
+  <p>
+    The site has two interlocking aims. First, to make my own <span class="hl">digital semiotic practices</span>
+    visible to myself: the modes I lean on, the platforms I move between, the cultural assumptions
+    baked into a one-line WhatsApp reply. Second, to use the podcast my group produced on
+    <a href="#podcast" data-page="podcast">university meme pages</a> as a way into a wider question:
+    <em>how do shared digital genres do community work across cultural difference?</em>
+  </p>
+  <p>
+    Both aims sit inside a broader argument that this module has pushed me toward &mdash; that there
+    is no neutral, default way to communicate online. Every choice (text vs. voice note, emoji vs.
+    plain stop, English vs. code-switch) is loaded, situated, and read differently by readers
+    whose own &ldquo;default&rdquo; is somewhere else.
+  </p>
+
+  <div class="callout">
+    <span class="callout__label">In one sentence</span>
+    <p>
+      This site is a piece of <em>digital auto-ethnography</em>: small observations of my own
+      everyday digital practice, framed carefully, that try to say something useful about how
+      digital meaning travels &mdash; or stalls &mdash; between people
+      <span class="cite">(Pink et al., 2016)</span>.
+    </p>
+  </div>
+
+  <h2>About the author</h2>
+
+  <div>
+    <p>
+      I am <strong>Pascual Good Miramon</strong>, and I appear in the group podcast as the
+      representative for the University of Botswana. I&rsquo;m studying a BA in French and Spanish,
+      and I&rsquo;m fluent in four languages &mdash; French, Spanish, German and English.
+    </p>
+    <p>
+      I chose this module because I think it will be genuinely useful in the future: the world is
+      becoming more digitalised every year, and understanding how meaning is made online is fast
+      becoming an essential literacy rather than a niche interest. My objective in this project is
+      to analyse the function of each semiotic mode I use &mdash; not to take any of them for
+      granted, but to ask what work each one is actually doing.
+    </p>
+    <p>
+      I write here as a multilingual languages student who lives across several linguistic and
+      cultural contexts at once, and who is curious about what that does to the small, everyday
+      choices we make when we communicate online.
+    </p>
+  </div>
+
+  <p>
+    My implied authorial voice across this site is <em>curious, self-implicated, and lightly
+    sceptical</em>. I am not a neutral observer of digital culture &mdash; I am inside it &mdash; and
+    I try to be honest about what that does to my analysis.
+  </p>
+
+  <h2>Who this site is for</h2>
+  <p>
+    The intended audience is <strong>curious non-specialists with an interest in language,
+    culture and the internet</strong>: classmates, lecturers, friends in adjacent disciplines,
+    and anyone who has ever wondered why their mum&rsquo;s texts feel like a different language.
+    I assume readers will:
+  </p>
+  <ul>
+    <li>arrive from different cultural and linguistic backgrounds;</li>
+    <li>skim before they read, and decide in 10 seconds whether to stay;</li>
+    <li>be reading on a phone as often as a laptop;</li>
+    <li>need technical concepts to be unpacked, not assumed.</li>
+  </ul>
+  <p>
+    Specialist readers (multimodal theorists, internet linguists) should find the references and
+    analytical scaffolding rigorous enough to be useful, even if they already know the literature.
+  </p>
+
+  <h2>How to read this site</h2>
+  <p>The site has four content pages plus this one. A suggested order:</p>
+  <ol>
+    <li>
+      <strong><a href="#landscape" data-page="landscape">My Digital Landscape</a></strong> &mdash; the analytical core: a map
+      of the modes and media I use, plus a close reading of one anonymised interaction.
+    </li>
+    <li>
+      <strong><a href="#podcast" data-page="podcast">The Podcast</a></strong> &mdash; listen to the group&rsquo;s
+      podcast on university meme pages, with notes and a production reflection.
+    </li>
+    <li>
+      <strong><a href="#references" data-page="references">References &amp; More</a></strong> &mdash; the citations, the
+      limitations of what I&rsquo;ve done here, and where the project could go next.
+    </li>
+  </ol>
+  <p>
+    Each page cross-links to the others where ideas connect. If a term feels new, a marginal note
+    will usually unpack it; the academic sources I draw on are listed in full on the references page.
+  </p>
+
+  <h3 id="contact">Contact</h3>
+  <p>
+    This is an individual coursework component for <strong>MODL2250 Digital Communications Across
+    Cultures</strong>. If you would like to get in touch with any enquiries, you can email me at
+    <a href="mailto:tbqh0344@leeds.ac.uk">tbqh0344@leeds.ac.uk</a>.
+  </p>
+
+  <div class="margin-note">
+    <strong>Authorial note.</strong> This site was produced as an individual coursework component
+    for MODL2250 Digital Communications Across Cultures, drawing on the group podcast embedded on
+    the Podcast page. Any third parties appearing in screenshots or transcripts have been fully
+    anonymised.
+  </div>
+
+</section>
+</div>
+
+<div class="page" id="page-references" data-page-content="references">
+<section class="wrap wrap--narrow hero">
+  <span class="hero__eyebrow rise rise--1">Page 04 · The apparatus</span>
+  <h1 class="rise rise--2">References, limitations, what comes next.</h1>
+  <p class="hero__lede rise rise--3">
+    The works this site draws on, an honest list of what it does <em>not</em> do, and where the
+    project could go if it kept growing.
+  </p>
+</section>
+
+<!-- ============================ REFERENCES ============================ -->
+
+<section class="wrap wrap--narrow" id="references">
+
+  <span class="stamp">Sources</span>
+  <h2>References cited on this site.</h2>
+
+  <div class="margin-note">
+    <strong>On the sources.</strong> These references have been checked against the MODL2250
+    reading list. Confirm the exact year, edition and publisher for the Jennifer Jenkins entry,
+    as her work on English as a Lingua Franca appears in more than one volume.
+  </div>
+
+  <ol class="references">
+    <li>
+      boyd, d. (2014) <em>It&rsquo;s Complicated: The Social Lives of Networked Teens.</em>
+      New Haven, CT: Yale University Press.
+    </li>
+    <li>
+      Goffman, E. (1959) <em>The Presentation of Self in Everyday Life.</em>
+      New York: Doubleday.
+    </li>
+    <li>
+      Holliday, A. (2011) <em>Intercultural Communication and Ideology.</em>
+      London: Sage.
+    </li>
+    <li>
+      Jenkins, J. (2007) <em>English as a Lingua Franca: Attitude and Identity.</em>
+      Oxford: Oxford University Press.
+    </li>
+    <li>
+      Kress, G. and van Leeuwen, T. (2021) <em>Reading Images: The Grammar of Visual Design.</em>
+      3rd edn. London: Routledge.
+    </li>
+    <li>
+      Pink, S., Horst, H., Postill, J., Hjorth, L., Lewis, T. and Tacchi, J. (2016)
+      <em>Digital Ethnography: Principles and Practice.</em> London: Sage.
+    </li>
+    <li>
+      Scollon, R. and Scollon, S. W. (2001) <em>Intercultural Communication: A Discourse Approach.</em>
+      2nd edn. Oxford: Blackwell.
+    </li>
+    <li>
+      Seidlhofer, B. (2011) <em>Understanding English as a Lingua Franca.</em>
+      Oxford: Oxford University Press.
+    </li>
+  </ol>
+
+  <div class="margin-note">
+    <strong>Citation style.</strong> The list is set in Harvard (author&ndash;date) to match common UK
+    module conventions. If your reading list uses APA, MLA or a school-specific style, tell me and
+    I&rsquo;ll reformat both this list and the in-text citations to match exactly.
+  </div>
+</section>
+
+<!-- ============================ LIMITATIONS ============================ -->
+
+<section class="wrap wrap--narrow" id="limitations">
+
+  <span class="stamp stamp--yellow">Honesty</span>
+  <h2>Limitations of this site.</h2>
+
+  <p>This site does some things well, and several things only partially. In the spirit of the module:</p>
+
+  <h3>A sample of one.</h3>
+  <p>
+    The close reading on the <a href="#interaction" data-page="landscape">Landscape page</a> is based on a
+    single short interaction. It illustrates patterns; it does not generalise. The wider
+    intercultural and ELF literature
+    <span class="cite">(Scollon and Scollon, 2001; Seidlhofer, 2011)</span> is what does the lifting on
+    generalisability &mdash; my contribution is to <em>locate</em> myself inside it.
+  </p>
+
+  <h3>Self-as-analyst.</h3>
+  <p>
+    I am studying my own practices. That gives me access to context most outside observers
+    would lack &mdash; but it also means I am the least neutral reader of my own data. I have
+    tried to flag the moments where my reading is contestable, but a more rigorous version of
+    this project would triangulate with the other participants&rsquo; readings of the same exchange.
+  </p>
+
+  <h3>A partial map.</h3>
+  <p>
+    The semiotic landscape map deliberately leaves out platforms I open occasionally (LinkedIn,
+    BeReal, occasional Reddit, the institutional VLE) and modes I use less often (handwriting,
+    physical print). The portrait it offers is of my <em>weekly</em> digital life, not my full
+    repertoire.
+  </p>
+
+  <h3>The podcast is a starting point.</h3>
+  <p>
+    University meme pages are a wide cultural phenomenon and the podcast can only sample them.
+    The framing on the <a href="#podcast" data-page="podcast">podcast page</a> reflects the choices the group
+    made, not a neutral overview of the genre.
+  </p>
+</section>
+
+<!-- ============================ FUTURE ============================ -->
+
+<section class="wrap wrap--narrow" id="future">
+
+  <span class="stamp stamp--outline">If this kept going</span>
+  <h2>Future developments.</h2>
+
+  <p>Three directions the project could be extended in:</p>
+
+  <ol>
+    <li>
+      <strong>A comparative second interaction.</strong> Pair the existing close reading with one
+      drawn from a different platform (e.g. a TikTok comment thread or a Discord exchange) to test
+      which observations about norm-mismatch hold across very different platform affordances.
+    </li>
+    <li>
+      <strong>Reader-participatory analysis.</strong> Ask the other people in the example chat to
+      annotate the same transcript independently. Compare readings. The gaps would be the data.
+    </li>
+    <li>
+      <strong>A meme-pages mini-corpus.</strong> Build a small, ethically-collected archive of
+      posts from three different universities&rsquo; meme pages and look at what differs by
+      institutional context &mdash; not to generalise about &ldquo;universities&rdquo;, but to
+      ask what each page treats as common ground.
+    </li>
+  </ol>
+
+  <div class="callout">
+    <span class="callout__label">A note on ethics</span>
+    <p>
+      Any extension would have to take consent and anonymisation as seriously as the current
+      version does. Public meme posts are not automatically &ldquo;fair game&rdquo;: students
+      who post under partial pseudonyms still have reasonable expectations about how their
+      content travels, and a piece of student coursework is not the same context as the page&rsquo;s
+      original audience.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+
+<section class="wrap wrap--narrow" id="contact">
+
+  <span class="stamp">Reach out</span>
+  <h2>Contact &amp; credits.</h2>
+
+  <div class="callout">
+    <span class="callout__label">Contact &amp; credits</span>
+    <p>
+      <strong>Author:</strong> Pascual Good Miramon &mdash;
+      <a href="mailto:tbqh0344@leeds.ac.uk">tbqh0344@leeds.ac.uk</a><br>
+      <strong>Podcast:</strong> produced by Lucy, Olivia, Norah and Pascual.<br>
+      <strong>Module:</strong> MODL2250 Digital Communications Across Cultures.
+    </p>
+  </div>
+
+  <p style="margin-top:3rem;">
+    <a href="#home" data-page="home">&larr; Back to home</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#landscape" data-page="landscape">My Digital Landscape</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#podcast" data-page="podcast">The Podcast</a>
+  </p>
+</section>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="footer__inner">
+    <div>Multimodal Margins &mdash; by Pascual Good Miramon</div>
+    <div>
+      <a href="#references" data-page="references">References</a> &nbsp;·&nbsp;
+      <a href="#about" data-page="about">About</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var pages = document.querySelectorAll('.page');
+  var navLinks = document.querySelectorAll('.nav a[data-page]');
+  function showPage(id) {
+    pages.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-page-content') === id); });
+    navLinks.forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('data-page') === id); });
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[data-page]'); if (!link) return;
+    var id = link.getAttribute('data-page'); if (!id) return;
+    e.preventDefault(); showPage(id);
+    var hash = link.getAttribute('href');
+    if (hash && hash.indexOf('#') === 0 && hash.length > 1 && hash !== '#' + id) {
+      var target = document.getElementById(hash.slice(1));
+      if (target) { setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+      else { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    } else { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (history.replaceState) history.replaceState(null, '', hash);
+  });
+  var initial = (location.hash || '').slice(1);
+  if (['home','landscape','podcast','about','references'].indexOf(initial) !== -1) showPage(initial);
+})();
+</script>
+
+</body>
+</html>
